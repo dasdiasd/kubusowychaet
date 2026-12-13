@@ -137,10 +137,10 @@ local function makeRow(parent, y, height)
         BackgroundTransparency = 0.12,
         BorderSizePixel = 0,
         Position = UDim2.fromOffset(0, y),
-        Size = UDim2.fromOffset(COLUMN_WIDTH, height or 42),
+        Size = UDim2.fromOffset(COLUMN_WIDTH, height or 34),
     }, parent)
 
-    addCorner(row, 10)
+    addCorner(row, 8)
     addStroke(row, Color3.fromRGB(255, 255, 255), 0.93)
 
     return row
@@ -390,18 +390,18 @@ end
 local function makeDropdown(parent, text, options, selected, y, callback)
     local row = makeRow(parent, y)
 
-    local label = makeText(row, text, 13, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(12, 12), 13)
-    label.Size = UDim2.new(1, -170, 0, 18)
+    local label = makeText(row, text, 12, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(10, 10), 12)
+    label.Size = UDim2.new(1, -148, 0, 14)
 
     local button = create("TextButton", {
         AnchorPoint = Vector2.new(1, 0.5),
         BackgroundColor3 = Color3.fromRGB(34, 36, 42),
         BorderSizePixel = 0,
-        Position = UDim2.new(1, -12, 0.5, 0),
-        Size = UDim2.fromOffset(148, 26),
+        Position = UDim2.new(1, -10, 0.5, 0),
+        Size = UDim2.fromOffset(128, 24),
         Text = selected,
         TextColor3 = Color3.fromRGB(206, 208, 214),
-        TextSize = 12,
+        TextSize = 11,
         Font = Enum.Font.GothamMedium,
         TextXAlignment = Enum.TextXAlignment.Left,
     }, row)
@@ -409,7 +409,7 @@ local function makeDropdown(parent, text, options, selected, y, callback)
     addCorner(button, 7)
 
     create("UIPadding", {
-        PaddingLeft = UDim.new(0, 10),
+        PaddingLeft = UDim.new(0, 8),
         PaddingRight = UDim.new(0, 8),
     }, button)
 
@@ -420,7 +420,7 @@ local function makeDropdown(parent, text, options, selected, y, callback)
         Size = UDim2.fromOffset(12, 14),
         Text = "v",
         TextColor3 = Color3.fromRGB(160, 164, 172),
-        TextSize = 14,
+        TextSize = 13,
         Font = Enum.Font.GothamMedium,
         TextXAlignment = Enum.TextXAlignment.Center,
     }, button)
@@ -430,8 +430,8 @@ local function makeDropdown(parent, text, options, selected, y, callback)
         BackgroundColor3 = Color3.fromRGB(30, 32, 38),
         BackgroundTransparency = 0.02,
         BorderSizePixel = 0,
-        Position = UDim2.new(1, -12, 1, 4),
-        Size = UDim2.fromOffset(148, #options * 28 + 8),
+        Position = UDim2.new(1, -10, 1, 4),
+        Size = UDim2.fromOffset(128, #options * 26 + 8),
         Visible = false,
         ZIndex = 50,
     }, row)
@@ -459,7 +459,7 @@ local function makeDropdown(parent, text, options, selected, y, callback)
             Size = UDim2.new(1, 0, 0, 26),
             Text = option,
             TextColor3 = Color3.fromRGB(206, 208, 214),
-            TextSize = 12,
+            TextSize = 11,
             Font = Enum.Font.GothamMedium,
             TextXAlignment = Enum.TextXAlignment.Left,
             ZIndex = 51,
@@ -533,26 +533,26 @@ toggleButton = create("TextButton", {
     AnchorPoint = Vector2.new(0.5, 0),
     BackgroundColor3 = Color3.fromRGB(21, 22, 27),
     BorderSizePixel = 0,
-    Position = UDim2.new(0.5, 0, 0, 10),
-    Size = UDim2.fromOffset(160, 34),
+    Position = UDim2.new(0.5, 0, 0, 8),
+    Size = UDim2.fromOffset(128, 30),
     Text = GUI_NAME,
     TextColor3 = Color3.fromRGB(228, 230, 235),
-    TextSize = 13,
+    TextSize = 12,
     Font = Enum.Font.GothamSemibold,
 }, screenGui)
 
-addCorner(toggleButton, 9)
+addCorner(toggleButton, 8)
 addStroke(toggleButton, Color3.fromRGB(255, 255, 255), 0.88)
 
 mainFrame = create("Frame", {
-    AnchorPoint = Vector2.new(0.5, 0.5),
+    AnchorPoint = Vector2.new(0.5, 0),
     BackgroundColor3 = Color3.fromRGB(19, 20, 25),
     BorderSizePixel = 0,
-    Position = UDim2.new(0.5, 0, 0.5, 18),
+    Position = UDim2.new(0.5, 0, 0, 260),
     Size = UDim2.fromOffset(WINDOW_WIDTH, WINDOW_HEIGHT),
 }, screenGui)
 
-addCorner(mainFrame, 13)
+addCorner(mainFrame, 12)
 addStroke(mainFrame, Color3.fromRGB(255, 255, 255), 0.86)
 
 -- TITLE BAR
@@ -566,8 +566,8 @@ local titleBar = create("Frame", {
 local titleIcon = create("TextLabel", {
     BackgroundColor3 = Color3.fromRGB(29, 31, 37),
     BorderSizePixel = 0,
-    Position = UDim2.fromOffset(16, 13),
-    Size = UDim2.fromOffset(26, 26),
+    Position = UDim2.fromOffset(12, 10),
+    Size = UDim2.fromOffset(24, 24),
     Text = "MD",
     TextColor3 = Color3.fromRGB(255, 255, 255),
     TextSize = 10,
@@ -576,18 +576,18 @@ local titleIcon = create("TextLabel", {
 
 addCorner(titleIcon, 7)
 
-makeText(titleBar, GUI_NAME, 14, Color3.fromRGB(235, 236, 240), UDim2.fromOffset(50, 11), 14)
-makeText(titleBar, "Touch Soccer", 10, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(50, 29), 10)
+makeText(titleBar, GUI_NAME, 12, Color3.fromRGB(235, 236, 240), UDim2.fromOffset(42, 8), 12)
+makeText(titleBar, "Touch Soccer", 9, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(42, 26), 9)
 
 local hideButton = create("TextButton", {
     AnchorPoint = Vector2.new(1, 0.5),
     BackgroundTransparency = 1,
     BorderSizePixel = 0,
-    Position = UDim2.new(1, -14, 0.5, 0),
-    Size = UDim2.fromOffset(28, 28),
+    Position = UDim2.new(1, -12, 0.5, 0),
+    Size = UDim2.fromOffset(26, 26),
     Text = "-",
     TextColor3 = Color3.fromRGB(170, 174, 182),
-    TextSize = 18,
+    TextSize = 16,
     Font = Enum.Font.GothamMedium,
 }, titleBar)
 
@@ -602,43 +602,43 @@ local sidebar = create("Frame", {
 local sidebarLogo = create("TextLabel", {
     BackgroundColor3 = Color3.fromRGB(29, 31, 37),
     BorderSizePixel = 0,
-    Position = UDim2.fromOffset(14, 16),
-    Size = UDim2.fromOffset(34, 34),
-    Text = "MD",
-    TextColor3 = Color3.fromRGB(255, 255, 255),
-    TextSize = 12,
-    Font = Enum.Font.GothamBold,
-}, sidebar)
-
-addCorner(sidebarLogo, 8)
-
-makeText(sidebar, GUI_NAME, 13, Color3.fromRGB(237, 238, 242), UDim2.fromOffset(56, 16), 13)
-makeText(sidebar, "Touch Soccer", 10, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(56, 34), 10)
-
-local footer = create("Frame", {
-    BackgroundColor3 = Color3.fromRGB(27, 29, 34),
-    BorderSizePixel = 0,
-    Position = UDim2.new(0, 10, 1, -52),
-    Size = UDim2.new(1, -20, 0, 42),
-}, sidebar)
-
-addCorner(footer, 8)
-
-local footerLogo = create("TextLabel", {
-    BackgroundColor3 = Color3.fromRGB(46, 49, 57),
-    BorderSizePixel = 0,
-    Position = UDim2.fromOffset(9, 7),
+    Position = UDim2.fromOffset(10, 12),
     Size = UDim2.fromOffset(28, 28),
     Text = "MD",
     TextColor3 = Color3.fromRGB(255, 255, 255),
     TextSize = 10,
     Font = Enum.Font.GothamBold,
+}, sidebar)
+
+addCorner(sidebarLogo, 7)
+
+makeText(sidebar, GUI_NAME, 11, Color3.fromRGB(237, 238, 242), UDim2.fromOffset(44, 12), 11)
+makeText(sidebar, "Touch Soccer", 9, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(44, 28), 9)
+
+local footer = create("Frame", {
+    BackgroundColor3 = Color3.fromRGB(27, 29, 34),
+    BorderSizePixel = 0,
+    Position = UDim2.new(0, 8, 1, -44),
+    Size = UDim2.new(1, -16, 0, 36),
+}, sidebar)
+
+addCorner(footer, 7)
+
+local footerLogo = create("TextLabel", {
+    BackgroundColor3 = Color3.fromRGB(46, 49, 57),
+    BorderSizePixel = 0,
+    Position = UDim2.fromOffset(7, 6),
+    Size = UDim2.fromOffset(24, 24),
+    Text = "MD",
+    TextColor3 = Color3.fromRGB(255, 255, 255),
+    TextSize = 9,
+    Font = Enum.Font.GothamBold,
 }, footer)
 
-addCorner(footerLogo, 7)
+addCorner(footerLogo, 6)
 
-makeText(footer, GUI_NAME, 11, Color3.fromRGB(222, 224, 230), UDim2.fromOffset(45, 8), 11)
-makeText(footer, "Client script", 9, Color3.fromRGB(105, 109, 118), UDim2.fromOffset(45, 23), 9)
+makeText(footer, GUI_NAME, 10, Color3.fromRGB(222, 224, 230), UDim2.fromOffset(37, 6), 10)
+makeText(footer, "Client script", 8, Color3.fromRGB(105, 109, 118), UDim2.fromOffset(37, 20), 8)
 
 -- CONTENT
 local content = create("Frame", {
@@ -687,8 +687,8 @@ local function createPage(name)
 end
 
 local function makePageTitle(parent, title, subtitle)
-    makeText(parent, title, 19, Color3.fromRGB(235, 236, 240), UDim2.fromOffset(0, 0), 19)
-    makeText(parent, subtitle, 11, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(0, 24), 11)
+    makeText(parent, title, 17, Color3.fromRGB(235, 236, 240), UDim2.fromOffset(0, 0), 17)
+    makeText(parent, subtitle, 10, Color3.fromRGB(112, 116, 125), UDim2.fromOffset(0, 21), 10)
 end
 
 local function addTab(name, badge)
@@ -955,8 +955,8 @@ UserInputService.InputChanged:Connect(function(input)
         mainFrame.Position = UDim2.new(
             startPosition.X.Scale,
             startPosition.X.Offset + delta.X,
-            startPosition.Y.Scale,
-            startPosition.Y.Offset + delta.Y
+            0,
+            math.max(160, startPosition.Y.Offset + delta.Y)
         )
     end
 end)
