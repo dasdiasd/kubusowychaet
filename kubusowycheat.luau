@@ -10,15 +10,15 @@ local Workspace = game:GetService("Workspace")
 local LocalPlayer = Players.LocalPlayer
 local Camera = Workspace.CurrentCamera
 
-local GUI_NAME = "Kubuś Destroyer❤️"
+local GUI_NAME = "Mati Destroyer"
 
-local WINDOW_WIDTH = 748
-local WINDOW_HEIGHT = 556
-local SIDEBAR_WIDTH = 164
-local TITLE_HEIGHT = 52
-local PAGE_PADDING = 16
-local COLUMN_WIDTH = 268
-local COLUMN_GAP = 16
+local WINDOW_WIDTH = 560
+local WINDOW_HEIGHT = 520
+local SIDEBAR_WIDTH = 130
+local TITLE_HEIGHT = 46
+local PAGE_PADDING = 12
+local COLUMN_WIDTH = 210
+local COLUMN_GAP = 12
 local COLUMN_OFFSET = COLUMN_WIDTH + COLUMN_GAP
 
 local BALL_NAMES = { "SoccerBall", "ServerSoccerBall", "TrainingSoccerBall" }
@@ -149,11 +149,11 @@ end
 local function makeColumn(parent, title, xOffset)
     local column = create("Frame", {
         BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(xOffset or 0, 56),
+        Position = UDim2.fromOffset(xOffset or 0, 50),
         Size = UDim2.fromOffset(COLUMN_WIDTH, 360),
     }, parent)
 
-    makeText(column, title, 13, Color3.fromRGB(122, 126, 136), UDim2.fromOffset(0, 0), 12)
+    makeText(column, title, 12, Color3.fromRGB(122, 126, 136), UDim2.fromOffset(0, 0), 11)
 
     return column
 end
@@ -161,15 +161,15 @@ end
 local function makeToggle(parent, text, defaultValue, y, callback)
     local row = makeRow(parent, y)
 
-    local label = makeText(row, text, 13, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(12, 12), 13)
-    label.Size = UDim2.new(1, -74, 0, 18)
+    local label = makeText(row, text, 12, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(10, 10), 12)
+    label.Size = UDim2.new(1, -64, 0, 14)
 
     local switch = create("TextButton", {
         AnchorPoint = Vector2.new(1, 0.5),
         BackgroundColor3 = Color3.fromRGB(52, 55, 63),
         BorderSizePixel = 0,
-        Position = UDim2.new(1, -12, 0.5, 0),
-        Size = UDim2.fromOffset(38, 21),
+        Position = UDim2.new(1, -10, 0.5, 0),
+        Size = UDim2.fromOffset(36, 20),
         Text = "",
     }, row)
 
@@ -180,7 +180,7 @@ local function makeToggle(parent, text, defaultValue, y, callback)
         BackgroundColor3 = Color3.fromRGB(180, 183, 190),
         BorderSizePixel = 0,
         Position = UDim2.new(0, 3, 0.5, 0),
-        Size = UDim2.fromOffset(15, 15),
+        Size = UDim2.fromOffset(14, 14),
     }, switch)
 
     addCorner(knob, 8)
@@ -225,18 +225,18 @@ end
 local function makeSlider(parent, text, value, minimum, maximum, y, callback)
     local row = makeRow(parent, y)
 
-    local label = makeText(row, text, 13, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(12, 5), 13)
-    label.Size = UDim2.new(1, -92, 0, 18)
+    local label = makeText(row, text, 12, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(10, 4), 12)
+    label.Size = UDim2.new(1, -80, 0, 14)
 
-    local valueLabel = makeText(row, tostring(value), 12, Color3.fromRGB(165, 169, 178), UDim2.new(1, -12, 0, 6), 12, Enum.TextXAlignment.Right)
+    local valueLabel = makeText(row, tostring(value), 11, Color3.fromRGB(165, 169, 178), UDim2.new(1, -10, 0, 5), 11, Enum.TextXAlignment.Right)
     valueLabel.AnchorPoint = Vector2.new(1, 0)
-    valueLabel.Size = UDim2.fromOffset(48, 16)
+    valueLabel.Size = UDim2.fromOffset(40, 14)
 
     local track = create("Frame", {
         BackgroundColor3 = Color3.fromRGB(48, 50, 58),
         BorderSizePixel = 0,
-        Position = UDim2.fromOffset(12, 28),
-        Size = UDim2.new(1, -24, 0, 3),
+        Position = UDim2.fromOffset(10, 22),
+        Size = UDim2.new(1, -20, 0, 3),
     }, row)
 
     addCorner(track, 2)
@@ -256,7 +256,7 @@ local function makeSlider(parent, text, value, minimum, maximum, y, callback)
         BackgroundColor3 = Color3.fromRGB(255, 255, 255),
         BorderSizePixel = 0,
         Position = UDim2.new(ratio, 0, 0.5, 0),
-        Size = UDim2.fromOffset(13, 13),
+        Size = UDim2.fromOffset(12, 12),
     }, track)
 
     addCorner(knob, 7)
@@ -310,18 +310,18 @@ end
 local function makeNumberRow(parent, text, value, minimum, maximum, y, callback)
     local row = makeRow(parent, y)
 
-    local label = makeText(row, text, 13, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(12, 12), 13)
-    label.Size = UDim2.new(1, -150, 0, 18)
+    local label = makeText(row, text, 12, Color3.fromRGB(224, 226, 232), UDim2.fromOffset(10, 10), 12)
+    label.Size = UDim2.new(1, -130, 0, 14)
 
     local minus = create("TextButton", {
         AnchorPoint = Vector2.new(1, 0.5),
         BackgroundColor3 = Color3.fromRGB(38, 40, 47),
         BorderSizePixel = 0,
-        Position = UDim2.new(1, -104, 0.5, 0),
-        Size = UDim2.fromOffset(24, 24),
+        Position = UDim2.new(1, -90, 0.5, 0),
+        Size = UDim2.fromOffset(22, 22),
         Text = "-",
         TextColor3 = Color3.fromRGB(215, 217, 223),
-        TextSize = 16,
+        TextSize = 15,
         Font = Enum.Font.GothamMedium,
     }, row)
 
@@ -329,11 +329,11 @@ local function makeNumberRow(parent, text, value, minimum, maximum, y, callback)
         AnchorPoint = Vector2.new(1, 0.5),
         BackgroundColor3 = Color3.fromRGB(38, 40, 47),
         BorderSizePixel = 0,
-        Position = UDim2.new(1, -16, 0.5, 0),
-        Size = UDim2.fromOffset(24, 24),
+        Position = UDim2.new(1, -14, 0.5, 0),
+        Size = UDim2.fromOffset(22, 22),
         Text = "+",
         TextColor3 = Color3.fromRGB(215, 217, 223),
-        TextSize = 16,
+        TextSize = 15,
         Font = Enum.Font.GothamMedium,
     }, row)
 
@@ -342,11 +342,11 @@ local function makeNumberRow(parent, text, value, minimum, maximum, y, callback)
         BackgroundColor3 = Color3.fromRGB(20, 21, 26),
         BorderSizePixel = 0,
         ClearTextOnFocus = false,
-        Position = UDim2.new(1, -46, 0.5, 0),
-        Size = UDim2.fromOffset(52, 24),
+        Position = UDim2.new(1, -42, 0.5, 0),
+        Size = UDim2.fromOffset(46, 22),
         Text = tostring(value),
         TextColor3 = Color3.fromRGB(228, 230, 235),
-        TextSize = 13,
+        TextSize = 12,
         Font = Enum.Font.GothamMedium,
         TextXAlignment = Enum.TextXAlignment.Center,
     }, row)
@@ -697,22 +697,22 @@ local function addTab(name, badge)
     local button = create("TextButton", {
         BackgroundColor3 = Color3.fromRGB(22, 23, 28),
         BorderSizePixel = 0,
-        Position = UDim2.fromOffset(12, 66 + (tabOrder - 1) * 40),
-        Size = UDim2.fromOffset(SIDEBAR_WIDTH - 24, 34),
+        Position = UDim2.fromOffset(8, 58 + (tabOrder - 1) * 34),
+        Size = UDim2.fromOffset(SIDEBAR_WIDTH - 16, 30),
         Text = "",
     }, sidebar)
 
-    addCorner(button, 8)
+    addCorner(button, 7)
 
     local badgeFrame = create("Frame", {
         AnchorPoint = Vector2.new(0, 0.5),
         BackgroundColor3 = Color3.fromRGB(44, 47, 55),
         BorderSizePixel = 0,
-        Position = UDim2.fromOffset(10, 0.5, 0),
-        Size = UDim2.fromOffset(18, 18),
+        Position = UDim2.fromOffset(7, 0.5, 0),
+        Size = UDim2.fromOffset(16, 16),
     }, button)
 
-    addCorner(badgeFrame, 5)
+    addCorner(badgeFrame, 4)
 
     local badgeLabel = create("TextLabel", {
         AnchorPoint = Vector2.new(0.5, 0.5),
@@ -721,18 +721,18 @@ local function addTab(name, badge)
         Size = UDim2.fromScale(1, 1),
         Text = badge,
         TextColor3 = Color3.fromRGB(215, 218, 224),
-        TextSize = 10,
+        TextSize = 9,
         Font = Enum.Font.GothamBold,
         TextXAlignment = Enum.TextXAlignment.Center,
     }, badgeFrame)
 
     local tabLabel = create("TextLabel", {
         BackgroundTransparency = 1,
-        Position = UDim2.fromOffset(36, 0),
-        Size = UDim2.new(1, -46, 1, 0),
+        Position = UDim2.fromOffset(30, 0),
+        Size = UDim2.new(1, -40, 1, 0),
         Text = name,
         TextColor3 = Color3.fromRGB(176, 179, 187),
-        TextSize = 13,
+        TextSize = 12,
         Font = Enum.Font.GothamMedium,
         TextXAlignment = Enum.TextXAlignment.Left,
     }, button)
@@ -760,43 +760,43 @@ makePageTitle(aimbotPage, "Aimbot", "FOV aware ball tracking")
 local aimMain = makeColumn(aimbotPage, "MAIN", 0)
 local aimOther = makeColumn(aimbotPage, "OTHER", COLUMN_OFFSET)
 
-makeToggle(aimMain, "Master Switch", config.Master, 26, function(value)
+makeToggle(aimMain, "Master Switch", config.Master, 22, function(value)
     config.Master = value
 end)
 
-makeToggle(aimMain, "Aimbot", config.Aimbot, 76, function(value)
+makeToggle(aimMain, "Aimbot", config.Aimbot, 62, function(value)
     config.Aimbot = value
 end)
 
-makeDropdown(aimMain, "Target Ball", { "Auto", "SoccerBall", "ServerSoccerBall", "TrainingSoccerBall" }, config.BallTarget, 126, function(option)
+makeDropdown(aimMain, "Target Ball", { "Auto", "SoccerBall", "ServerSoccerBall", "TrainingSoccerBall" }, config.BallTarget, 102, function(option)
     config.BallTarget = option
 end)
 
-makeSlider(aimMain, "Tracking Speed", config.AimbotSpeed, 1, 100, 176, function(value)
+makeSlider(aimMain, "Tracking Speed", config.AimbotSpeed, 1, 100, 142, function(value)
     config.AimbotSpeed = value
 end)
 
-makeToggle(aimMain, "Only Aim In FOV", config.FOVGate, 226, function(value)
+makeToggle(aimMain, "Only Aim In FOV", config.FOVGate, 182, function(value)
     config.FOVGate = value
 end)
 
-makeToggle(aimOther, "FOV Circle", config.FOVCircle, 26, function(value)
+makeToggle(aimOther, "FOV Circle", config.FOVCircle, 22, function(value)
     config.FOVCircle = value
 end)
 
-makeSlider(aimOther, "FOV Size", config.FOVSize, 20, 300, 76, function(value)
+makeSlider(aimOther, "FOV Size", config.FOVSize, 20, 300, 62, function(value)
     config.FOVSize = value
 end)
 
-makeDropdown(aimOther, "Aim Method", { "Smooth", "Instant" }, config.AimMethod, 126, function(option)
+makeDropdown(aimOther, "Aim Method", { "Smooth", "Instant" }, config.AimMethod, 102, function(option)
     config.AimMethod = option
 end)
 
-makeToggle(aimOther, "Ball Prediction", config.Predict, 176, function(value)
+makeToggle(aimOther, "Ball Prediction", config.Predict, 142, function(value)
     config.Predict = value
 end)
 
-makeDropdown(aimOther, "Target Part", { "Ball", "Ball Top" }, "Ball", 226, function(option)
+makeDropdown(aimOther, "Target Part", { "Ball", "Ball Top" }, "Ball", 182, function(option)
     config.TargetPart = option
 end)
 
@@ -807,35 +807,35 @@ makePageTitle(visualsPage, "Visuals", "ESP overlays and labels")
 local visualsMain = makeColumn(visualsPage, "PLAYER ESP", 0)
 local visualsOther = makeColumn(visualsPage, "BALL ESP", COLUMN_OFFSET)
 
-makeToggle(visualsMain, "Player ESP", config.PlayerESP, 26, function(value)
+makeToggle(visualsMain, "Player ESP", config.PlayerESP, 22, function(value)
     config.PlayerESP = value
 end)
 
-makeToggle(visualsMain, "Health Bar", config.HealthBar, 76, function(value)
+makeToggle(visualsMain, "Health Bar", config.HealthBar, 62, function(value)
     config.HealthBar = value
 end)
 
-makeToggle(visualsMain, "Skeleton", config.Skeleton, 126, function(value)
+makeToggle(visualsMain, "Skeleton", config.Skeleton, 102, function(value)
     config.Skeleton = value
 end)
 
-makeToggle(visualsMain, "Tracers", config.Tracers, 176, function(value)
+makeToggle(visualsMain, "Tracers", config.Tracers, 142, function(value)
     config.Tracers = value
 end)
 
-makeToggle(visualsOther, "Ball ESP", config.BallESP, 26, function(value)
+makeToggle(visualsOther, "Ball ESP", config.BallESP, 22, function(value)
     config.BallESP = value
 end)
 
-makeToggle(visualsOther, "Show Name", config.ShowName, 76, function(value)
+makeToggle(visualsOther, "Show Name", config.ShowName, 62, function(value)
     config.ShowName = value
 end)
 
-makeToggle(visualsOther, "Show Distance", config.ShowDistance, 126, function(value)
+makeToggle(visualsOther, "Show Distance", config.ShowDistance, 102, function(value)
     config.ShowDistance = value
 end)
 
-makeDropdown(visualsOther, "Label Style", { "Name", "Name + Distance", "Distance Only" }, config.LabelStyle, 176, function(option)
+makeDropdown(visualsOther, "Label Style", { "Name", "Name + Distance", "Distance Only" }, config.LabelStyle, 142, function(option)
     config.LabelStyle = option
 end)
 
@@ -846,35 +846,35 @@ makePageTitle(movementPage, "Movement", "Speed, jump and gravity")
 local movementMain = makeColumn(movementPage, "SPEED", 0)
 local movementOther = makeColumn(movementPage, "JUMP", COLUMN_OFFSET)
 
-makeToggle(movementMain, "Speed Changer", config.SpeedChanger, 26, function(value)
+makeToggle(movementMain, "Speed Changer", config.SpeedChanger, 22, function(value)
     config.SpeedChanger = value
 end)
 
-makeNumberRow(movementMain, "Walk Speed", config.WalkSpeed, 1, 101, 76, function(value)
+makeNumberRow(movementMain, "Walk Speed", config.WalkSpeed, 1, 101, 62, function(value)
     config.WalkSpeed = value
 end)
 
-makeDropdown(movementMain, "Speed Mode", { "Ground", "Air", "Both" }, config.SpeedMode, 126, function(option)
+makeDropdown(movementMain, "Speed Mode", { "Ground", "Air", "Both" }, config.SpeedMode, 102, function(option)
     config.SpeedMode = option
 end)
 
-makeDropdown(movementMain, "Apply To", { "Me", "All" }, config.SpeedTarget, 176, function(option)
+makeDropdown(movementMain, "Apply To", { "Me", "All" }, config.SpeedTarget, 142, function(option)
     config.SpeedTarget = option
 end)
 
-makeToggle(movementOther, "Jump Changer", config.JumpChanger, 26, function(value)
+makeToggle(movementOther, "Jump Changer", config.JumpChanger, 22, function(value)
     config.JumpChanger = value
 end)
 
-makeNumberRow(movementOther, "Jump Power", config.JumpPower, 1, 300, 76, function(value)
+makeNumberRow(movementOther, "Jump Power", config.JumpPower, 1, 300, 62, function(value)
     config.JumpPower = value
 end)
 
-makeDropdown(movementOther, "Apply To", { "Me", "All" }, config.JumpTarget, 126, function(option)
+makeDropdown(movementOther, "Apply To", { "Me", "All" }, config.JumpTarget, 102, function(option)
     config.JumpTarget = option
 end)
 
-makeDropdown(movementOther, "Gravity", { "Default", "Low", "Moon" }, config.GravityMode, 176, function(option)
+makeDropdown(movementOther, "Gravity", { "Default", "Low", "Moon" }, config.GravityMode, 142, function(option)
     config.GravityMode = option
 end)
 
